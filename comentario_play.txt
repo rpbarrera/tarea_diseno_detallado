@@ -1,0 +1,38 @@
+ //bool Team1HasSamurai = TeamValidator.IsThereASamurai(Player1Team);
+        //bool Team2HasSamurai = TeamValidator.IsThereASamurai(Player2Team);
+        //bool Team1HasManySamurais = TeamValidator.MoreThanOneSamurai(Player1Team);
+        //bool Team2HasManySamurais = TeamValidator.MoreThanOneSamurai(Player2Team);
+        //bool Team1ExceedUnits = TeamValidator.ExceedLimit8Units(Player1Team);
+        //bool Team2ExceedUnits = TeamValidator.ExceedLimit8Units(Player2Team);
+        //bool Team1HasRepeatedUnits = TeamValidator.TeamHasRepeatedUnits(Player1Team);
+        //bool Team2HasRepeatedUnits = TeamValidator.TeamHasRepeatedUnits(Player2Team);
+        //bool Team1ExceedSamuraiHabilities = TeamValidator.SamuraiExceedNumberHabilities(Player1Team);
+        //bool Team2ExceedSamuraiHabilities = TeamValidator.SamuraiExceedNumberHabilities(Player2Team);
+        
+        //var PathMonsters = Path.Combine("data", "monsters.json");
+        //var PathSamurais = Path.Combine( "data", "samurai.json");
+        //var PathSkills = Path.Combine( "data", "skills.json");
+        //var monsters = MonsterLoader.LoadFromJsonUnit(PathMonsters);
+        //var samurai = MonsterLoader.LoadFromJsonUnit(PathSamurais);
+        //var skills = MonsterLoader.LoadFromJsonSkill(PathSkills);
+
+
+
+
+
+        antes de play 
+
+          //ESTA FUNCION HAY QUE DESCOMPONERLA PORQUE HACE DEMASIADAS COMPROBACIONES
+    /*
+    private bool IsTeamInvalid(List<string> team)
+    {
+        // Las reglas:
+        if (!TeamValidator.IsThereASamurai(team)) return true;                 // no tiene samurai
+        if (TeamValidator.MoreThanOneSamurai(team)) return true;               // más de un samurai
+        if (TeamValidator.ExceedLimit8Units(team)) return true;                // > 8 unidades
+        if (TeamValidator.TeamHasRepeatedUnits(team)) return true;             // unidad repetida
+        if (TeamValidator.SamuraiExceedNumberHabilities(team)) return true;    // samurai con > 8 habs
+        if (TeamValidator.SamuraiHasRepeatedHabilities(team)) return true;     // habs repetidas
+        return false;
+    }
+    */
