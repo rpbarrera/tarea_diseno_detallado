@@ -57,5 +57,10 @@ public class ShowConsole
         _view.WriteLine("Seleccione una acción para "+ name);
     }
 
+    public void UserGaveUp(Unit player)
+    {
+        _view.WriteLine(player.Name + " se rinde");
+        _view.WriteLine("----------------------------------------");
+    }
 
 }

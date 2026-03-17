@@ -10,6 +10,12 @@ public class Tablero
 {
     private View _view;
 
+    //NUEVO DE PRUEBA
+
+    private readonly TeamData _team1 = new TeamData();
+    private readonly TeamData _team2 = new TeamData();
+    public TeamData GetTeam(bool isTeam1) => isTeam1 ? _team1 : _team2;
+ //Recibe el bool y devuelve el TeamData correspondiente. Toda la lógica de "¿qué equipo es?" queda centralizada aquí
     private const int BoardSlots = 4;
     private const int ReserveSlots = 8;
     public Unit?[] ZonePlayer1 { get; } = new Unit?[BoardSlots];

@@ -37,28 +37,13 @@ public class FlowTurns
 
     public bool GaveUp()
     {
-        if  (GiveupPlayer1 ||  GiveupPlayer2)
-        {
-            if (GiveupPlayer1)
-            { 
-                _view.WriteLine(_tablero.ZonePlayer1[0].Name + " (J1) se rinde");
-                _view.WriteLine("----------------------------------------");
-
-                _view.WriteLine($"Ganador: {_tablero.ZonePlayer2[0].Name} (J2)");
-               // _view.WriteLine("[EndOfFile]");
-            }
-
-            if (GiveupPlayer2)
-            {
-                _view.WriteLine(_tablero.ZonePlayer2[0].Name + " (J2) se rinde");
-                _view.WriteLine("----------------------------------------");
-
-                _view.WriteLine($"Ganador: {_tablero.ZonePlayer1[0].Name} (J1)");
-               // _view.WriteLine("[EndOfFile]");
-            }
-            return true;
+        if (GiveupPlayer1)
+        { 
+            _view.WriteLine(_tablero.ZonePlayer1[0].Name + " (J1) se rinde");
+            _view.WriteLine("----------------------------------------");
+            _view.WriteLine($"Ganador: {_tablero.ZonePlayer2[0].Name} (J2)");
         }
-        return false;
+        return true;
     }
     
     public List<string> PlayOrder(bool isteam1)
@@ -1095,7 +1080,6 @@ public class FlowTurns
             {
                 _view.WriteLine($"{_tablero.ZonePlayer2[idxVictim].Name} devuelve el daño {damage} a {atacker.Name}");
                 atacker.TakeDamage((int) damage);
-                //atacker.Hp = Math.Max(0, atacker.Hp - (int)damage);
                 _view.WriteLine(atacker.Name + " termina con HP:" + atacker.Hp + "/" + atacker.HpMax);
                 
 
@@ -1103,9 +1087,6 @@ public class FlowTurns
 
             else if (victim.Affinities[Element.Phys] == AffinityRank.Null)
             {
-                //_view.WriteLine(_tablero.ZonePlayer2[idxVictim].Name + " termina con HP:" +
-                  //              _tablero.ZonePlayer2[idxVictim].Hp + "/" + _tablero.ZonePlayer2[idxVictim].HpMax);
-                //_view.WriteLine("----------------------------------------");
                 _showConsole.ShowAtackIsNull(_tablero.ZonePlayer2[idxVictim]);
 
             }
@@ -1119,29 +1100,18 @@ public class FlowTurns
             }
             else
             {
-                //_tablero.ZonePlayer2[idxVictim].Hp = Math.Max(0, _tablero.ZonePlayer2[idxVictim].Hp - (int)damage);
                 _tablero.ZonePlayer2[idxVictim].TakeDamage((int) damage);
                 //VER SI PUEDO CREAR ALGO QUE SOLO ME MUESTRE LOS STATS 
                 _showConsole.SomeoneIsAtacked(atacker,_tablero.ZonePlayer2[idxVictim],(int) damage );
-                //_view.WriteLine(_tablero.ZonePlayer2[idxVictim].Name + " recibe " + damage + " de daño");
-                //_view.WriteLine(_tablero.ZonePlayer2[idxVictim].Name + " termina con HP:" +
-                  //              _tablero.ZonePlayer2[idxVictim].Hp + "/" + _tablero.ZonePlayer2[idxVictim].HpMax);
-                //_view.WriteLine("----------------------------------------");
-
             }
 
-            //CheckAliveStatus(currentIsTeam1, idxVictim);
             return idxVictim.ToString();
 
         }
         else if (!currentIsTeam1)
         {
             _view.WriteLine("----------------------------------------");
-
-
-            //_tablero.ZonePlayer1[idxVictim].Hp = Math.Max(0, _tablero.ZonePlayer1[idxVictim].Hp - (int)damage);
             _tablero.ZonePlayer1[idxVictim].TakeDamage((int) damage);
-            //CheckAliveStatus(currentIsTeam1, idxVictim);
             _view.WriteLine(atacker.Name + " ataca a " + _tablero.ZonePlayer1[idxVictim].Name);
 
             List<string> names = new List<string> { _tablero.ZonePlayer1[idxVictim].Name, atacker.Name };
@@ -1153,7 +1123,6 @@ public class FlowTurns
                 //_view.WriteLine(_tablero.ZonePlayer1[idxVictim].Name + " termina con HP:" +
                             //    _tablero.ZonePlayer1[idxVictim].Hp + "/" + _tablero.ZonePlayer1[idxVictim].HpMax);
                 //_view.WriteLine("----------------------------------------");
-                // UpdateTurnsCount(currentIsTeam1, victim, "Phys");
                 return idxVictim.ToString();
 
 
@@ -1169,13 +1138,7 @@ public class FlowTurns
             }
             else
             {
-
-                _view.WriteLine(_tablero.ZonePlayer1[idxVictim].Name + " recibe " + damage + " de daño");
-                _view.WriteLine(_tablero.ZonePlayer1[idxVictim].Name + " termina con HP:" +
-                                _tablero.ZonePlayer1[idxVictim].Hp + "/" + _tablero.ZonePlayer1[idxVictim].HpMax);
-                _view.WriteLine("----------------------------------------");
-
-                //CheckAliveStatus(currentIsTeam1, idxVictim);
+                _showConsole.SomeoneIsAtacked(atacker,_tablero.ZonePlayer1[idxVictim],(int) damage);
                 return idxVictim.ToString();
             }
 
@@ -1226,24 +1189,14 @@ public class FlowTurns
             {
                 //_view.WriteLine( $"{ zone2[idxVictim].Name} devuelve {damage} daño a {atacker.Name}");
 
-                //atacker.Hp = Math.Max(0, atacker.Hp - (int)damage);
                 atacker.TakeDamage((int)damage);
-                //_view.WriteLine(atacker.Name+" termina con HP:"+atacker.Hp+"/"+atacker.HpMax);
-                //_view.WriteLine("----------------------------------------");
                 _showConsole.ShowAtackIsRepeled(zone2[idxVictim], atacker, (int)damage);
                 
             }
             else
             {
-                //zone2[idxVictim].Hp = Math.Max(0, zone2[idxVictim].Hp - (int)damage);
-                zone2[idxVictim].TakeDamage((int) damage);  
-                
-                //CheckAliveStatus(currentIsTeam1,idxVictim);
+                zone2[idxVictim].TakeDamage((int) damage);
                 _showConsole.SomeoneIsAtacked(atacker, zone2[idxVictim], (int)damage);
-                
-                //_view.WriteLine(zone2[idxVictim].Name+" recibe "+damage+" de daño");
-                //_view.WriteLine(zone2[idxVictim].Name+" termina con HP:"+ zone2[idxVictim].Hp+"/"+ zone2[idxVictim].HpMax);
-                //_view.WriteLine("----------------------------------------");
             }
 
             UpdateTurnsCount(currentIsTeam1,victim,"Gun");
@@ -1251,19 +1204,10 @@ public class FlowTurns
            
         }
         else{
-            
-
-            //_tablero.ZonePlayer1[idxVictim].Hp = Math.Max(0, _tablero.ZonePlayer1[idxVictim].Hp - (int)damage);
             _tablero.ZonePlayer1[idxVictim].TakeDamage((int) damage);
-            //CheckAliveStatus(currentIsTeam1,idxVictim);
             //_view.WriteLine(atacker.Name+" dispara a "+  _tablero.ZonePlayer1[idxVictim].Name);
             _showConsole.SomeoneIsAtacked(atacker, _tablero.ZonePlayer1[idxVictim],  (int)damage  );
-           // _view.WriteLine(_tablero.ZonePlayer1[idxVictim].Name+" recibe "+damage+" de daño");
-           // _view.WriteLine(_tablero.ZonePlayer1[idxVictim].Name+" termina con HP:"+_tablero.ZonePlayer1[idxVictim].Hp+"/"+_tablero.ZonePlayer1[idxVictim].HpMax);
-            //_view.WriteLine("----------------------------------------");
-            
             UpdateTurnsCount(currentIsTeam1,victim,"Gun");
-            
             return true;
             
         }
@@ -1280,26 +1224,7 @@ public class FlowTurns
         string opcion = _view.ReadLine();
         return opcion; 
     }
-
-/*
-    public void CheckAliveStatus(bool currentIsTeam1,int idVictim)
-    {
-        if (currentIsTeam1)
-        {
-            if (_tablero.ZonePlayer2[idVictim].Hp <= 0)
-            {
-                _tablero.ZonePlayer2[idVictim].Alive = false;
-            }
-        }
-        else
-        {
-            if (_tablero.ZonePlayer1[idVictim].Hp <= 0)
-            {
-                _tablero.ZonePlayer1[idVictim].Alive = false;
-            }
-        }
-    }
-*/
+    
     
     public bool SomeoneWon()
     {
@@ -1313,13 +1238,11 @@ public class FlowTurns
             {
                 _view.WriteLine($"Ganador: {_tablero.ZonePlayer2[0].Name} (J2)");
                 //_view.WriteLine("----------------------------------------");
-               // _view.WriteLine("[EndOfFile]");
                 
             }
             else
             {
                 _view.WriteLine($"Ganador: {_tablero.ZonePlayer1[0].Name} (J1)");
-                //_view.WriteLine("[EndOfFile]");
             }
         };
         return (!team1Alive && team2Alive) || (!team2Alive && team1Alive);
